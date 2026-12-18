@@ -192,7 +192,7 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
 
 <script>
 /* ===== CONFIGURAÇÃO ===== */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbykpqoy3fki-xWzcgIP4I4PL1p5ZHLILQ3oTpSy7B9eKh3VLNwgpVE4v-SMlA_FhhRQxg/exec";               // cole aqui a URL do Apps Script (termina em /exec)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbykpqoy3fki-xWzcgIP4I4PL1p5ZHLILQ3oTpSy7B9eKh3VLNwgpVE4v-SMlA_FhhRQxg/exec";             // cole aqui a URL do Apps Script (termina em /exec)
 const WHATSAPP = "5511930045997";  // seu número com 55 + DDD
 /* ======================== */
 
@@ -380,9 +380,10 @@ function mostrar(){
   $("mov").innerHTML = (ex?MOVX:MOV)[R.status].map(m=>"<li><span><b>"+m[0]+"</b>"+m[1]+"</span></li>").join("");
 
   const msg = "Oi, Gustavo! Fiz a calculadora Cabe mais um cliente. Sou "+D.nome+", "+(ex?"faço "+r.rotulo:"de "+r.rotulo)+(ex?" como renda extra. O meu tempo está "+oc+"% ocupado":". Minha agenda está "+oc+"% cheia")+" e o meu teto deu "+brl(R.teto)+" por mês. Quero ajuda pra escolher o primeiro movimento.";
-  const PROPRIOS = ["direto","bio","dm","story","status","reels","calc","teste"];
-  const msgFinal = PROPRIOS.includes(src.toLowerCase()) ? msg : msg+" (Cheguei pela indicação de "+src.charAt(0).toUpperCase()+src.slice(1)+".)";
-  const z=$("zapBtn"); z.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msgFinal);
+  const PROPRIAS=["direto","bio","dm","story","status","reels","calc","teste","ads"];
+  const ind = src.trim().toLowerCase();
+  const indicacao = (ind && !PROPRIAS.includes(ind)) ? " (Cheguei pela indicação de "+ind.charAt(0).toUpperCase()+ind.slice(1)+".)" : "";
+  const z=$("zapBtn"); z.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg+indicacao);
   z.onclick = ()=>enviar("whatsapp_click",{nome:D.nome, whatsapp:"55"+D.zap});
 }
 
