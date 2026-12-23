@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cabe mais um cliente? · Gustavo Oliveira</title>
-<meta name="description" content="Descubra em 2 minutos se o seu negócio ou a sua renda extra aguenta mais clientes, e quanto dá pra crescer sem contratar nem trabalhar mais horas.">
+<meta name="description" content="Cliente novo pode piorar o seu negócio. Faça a conta em 2 minutos e veja se cabe mais um, e quanto dá pra crescer sem contratar.">
 <meta property="og:title" content="Cabe mais um cliente?">
-<meta property="og:description" content="Descubra em 2 minutos o teto do seu negócio.">
+<meta property="og:description" content="Faça a conta em 2 minutos e veja se o seu negócio aguenta mais clientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -86,6 +86,22 @@ ol.mov b{display:block;font-size:15px}
 .cta h3{font-family:'Changa One';font-weight:400;font-size:24px;line-height:1.1}
 .cta p{font-size:14.5px;line-height:1.5;margin-top:8px;opacity:.95}
 footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-align:center}
+.hero{margin-bottom:6px}
+.hero h1{font-size:38px}
+.hero .gancho{margin-top:14px;font-size:15px;line-height:1.5;background:var(--branco);border-left:4px solid var(--sinal);border-radius:12px;padding:12px 14px}
+.passo{margin-top:26px;padding-top:22px;border-top:2px dashed #DEDACB}
+.trava{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:var(--branco)}
+.trava .borrado{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none;padding:18px}
+.trava .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(243,241,232,.35),rgba(243,241,232,.92) 55%)}
+.cadeado{width:44px;height:44px;border-radius:50%;background:var(--oliva);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cadeado svg{width:22px;height:22px}
+.trava .capa b{font-family:'Changa One';font-weight:400;font-size:21px;line-height:1.15}
+.trava .capa span{font-size:13.5px;color:var(--cinza);margin-top:6px;line-height:1.4}
+.provoca{font-family:'Changa One';font-weight:400;font-size:22px;line-height:1.15;margin-top:18px}
+.oculto{list-style:none;margin-top:10px}
+.oculto li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 0}
+.oculto li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--sinal);border:4px solid var(--oliva)}
+
 </style>
 </head>
 <body>
@@ -96,31 +112,27 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
   </header>
   <div class="prog"><i id="prog"></i></div>
 
-  <!-- 0. Abertura -->
+  <!-- 0. Abertura + passo 1 na mesma tela -->
   <section class="tela on" id="t0">
-    <div class="lb">Calculadora gratuita</div>
-    <h1>Cabe mais um <mark>cliente?</mark></h1>
-    <p class="sub">Todo negócio tem um teto: o máximo de clientes que cabe com as pessoas, as horas e o jeito de trabalhar de hoje.</p>
-    <p class="sub">Em 2 minutos você descobre onde fica o seu, e quanto dá pra crescer <b>sem contratar</b>.</p>
-    <p class="sub">Serve pra quem tem loja, salão ou oficina, e pra quem faz <b>renda extra</b>: bolo em casa, passeio de cães, unha a domicílio, marmita, aula particular.</p>
-    <button class="btn" onclick="ir(1)">Descobrir o meu teto</button>
-    <p class="mini">Você vai precisar de 6 números do seu dia a dia. Pode chutar: um número aproximado já mostra o caminho.</p>
+    <div class="hero">
+      <div class="lb">Calculadora grátis · 2 minutos</div>
+      <h1>Cliente novo pode <mark>piorar</mark> o seu negócio.</h1>
+      <p class="sub">Se a agenda já está no limite, mais gente vira atraso, fila e cliente que não volta. Faça a conta e veja se cabe mais um.</p>
+      <p class="gancho">Muito dono acha que cabe <b>sem nunca ter feito a conta.</b> Leva 2 minutos pra saber de que lado você está.</p>
+    </div>
+    <div class="passo" id="passo1">
+      <div class="lb">Comece aqui · Passo 1 de 2</div>
+      <h2>Qual é o seu ramo?</h2>
+      <p class="mini" style="margin-top:4px">Negócio ou renda extra, os dois cabem. Os números já vêm com um exemplo do seu ramo.</p>
+      <div class="ramos" id="ramos"></div>
+    </div>
   </section>
 
-  <!-- 1. Ramo -->
+  <!-- 1. Números -->
   <section class="tela" id="t1">
-    <div class="lb">Passo 1 de 3</div>
-    <h2>Qual é o seu ramo?</h2>
-    <p class="mini" style="margin-top:4px">Tem um negócio ou faz renda extra? Os dois cabem aqui. Os números do próximo passo vêm preenchidos com um exemplo do seu ramo. Você troca pelos seus.</p>
-    <div class="ramos" id="ramos"></div>
-    <button class="voltar" onclick="ir(0)">← Voltar</button>
-  </section>
-
-  <!-- 2. Números -->
-  <section class="tela" id="t2">
-    <div class="lb">Passo 2 de 3</div>
-    <h2 id="t2tit">Os números do seu negócio</h2>
-    <p class="mini" style="margin-top:4px">Estão com um exemplo de <b id="ramoNome"></b>. Troque pelos seus.</p>
+    <div class="lb">Passo 2 de 2</div>
+    <h2 id="t1tit">Os números do seu negócio</h2>
+    <p class="mini" style="margin-top:4px">Estão com um exemplo de <b id="ramoNome"></b>. Troque pelos seus. Pode ser aproximado.</p>
     <div id="campos"></div>
     <details>
       <summary>Ajuste fino (opcional)</summary>
@@ -130,25 +142,62 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
         <div class="in"><input id="f_ap" type="number" inputmode="numeric" min="30" max="100"><span class="un">%</span></div>
       </div>
     </details>
-    <div class="aviso" id="aviso2">Preencha todos os números (maiores que zero).</div>
-    <button class="btn" onclick="validar2()">Ver o resultado</button>
-    <button class="voltar" onclick="ir(1)">← Voltar</button>
+    <div class="aviso" id="aviso1">Preencha todos os números (maiores que zero).</div>
+    <button class="btn" onclick="validarNumeros()">Ver se cabe</button>
+    <button class="voltar" onclick="ir(0)">← Trocar o ramo</button>
+  </section>
+
+  <!-- 2. Prévia (30%) -->
+  <section class="tela" id="t2">
+    <div class="lb">Sua prévia</div>
+    <div class="res" id="resBox1">
+      <div class="tag" id="pTag"></div>
+      <div class="resp" id="pResp"></div>
+      <div class="barra"><i id="pBar"></i><b style="left:85%"></b></div>
+      <div class="legenda"><span>0%</span><span>limite saudável 85%</span><span>100%</span></div>
+      <div class="txt" id="pTxt"></div>
+    </div>
+    <p class="provoca" id="pProvoca"></p>
+    <div class="trava">
+      <div class="borrado">
+        <div class="num" style="margin-top:0">
+          <div><small>Clientes que cabem por mês</small><strong>•••</strong></div>
+          <div><small>Seu teto de faturamento</small><strong>R$ ••.•••</strong></div>
+          <div><small>A sua meta cabe?</small><strong>••••</strong></div>
+          <div><small>Teto com 3 ajustes</small><strong>R$ ••.•••</strong></div>
+        </div>
+        <p style="margin-top:12px;font-size:14px">1. ••••••• •••• ••••• •• ••••••<br>2. •••• •••••• •• ••••• ••••<br>3. ••••• ••• ••••••• •••••</p>
+      </div>
+      <div class="capa">
+        <div class="cadeado"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#FFC83D"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#FFC83D" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <b>Você viu 30% do resultado.</b>
+        <span>O resto mostra quanto o seu negócio pode faturar no teto, se a sua meta cabe e por onde começar.</span>
+      </div>
+    </div>
+    <ul class="oculto">
+      <li>O seu teto de faturamento em reais</li>
+      <li>Se a sua meta cabe, e o que falta se não couber</li>
+      <li>Um simulador: quanto o teto sobe sem contratar</li>
+      <li>Os 3 primeiros movimentos pro seu caso</li>
+    </ul>
+    <button class="btn" onclick="querCompleto()">Ver o resultado completo</button>
+    <button class="voltar" onclick="ir(1)">← Mudar os números</button>
   </section>
 
   <!-- 3. Cadastro -->
   <section class="tela" id="t3">
-    <div class="lb">Passo 3 de 3</div>
-    <h2>Pra onde eu mando o seu resultado?</h2>
-    <p class="mini" style="margin-top:4px">O resultado aparece aqui na hora. Eu também te mando uma cópia no WhatsApp, pra você não perder.</p>
+    <div class="lb">Último passo</div>
+    <h2>Pra quem eu libero o resultado completo?</h2>
+    <p class="mini" style="margin-top:4px">Aparece aqui na hora. Eu também te mando uma cópia no WhatsApp, pra você não perder.</p>
     <div class="campo"><label for="f_nome">Seu nome</label><div class="in"><input id="f_nome" type="text" autocomplete="given-name" placeholder="Como posso te chamar?" style="font-weight:600"></div></div>
     <div class="campo"><label for="f_zap">Seu WhatsApp, com DDD</label><div class="in"><input id="f_zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" style="font-weight:600"></div></div>
     <label class="check"><input type="checkbox" id="f_ok"><span>Aceito receber o meu resultado e mensagens do Gustavo no WhatsApp. Posso pedir pra parar ou apagar os meus dados quando quiser.</span></label>
     <div class="aviso" id="aviso3">Confira o nome, o WhatsApp com DDD e marque o aceite.</div>
-    <button class="btn" onclick="validar3()">Ver se cabe mais um cliente</button>
-    <button class="voltar" onclick="ir(2)">← Voltar</button>
+    <button class="btn" onclick="validarCadastro()">Liberar o meu resultado</button>
+    <button class="voltar" onclick="ir(2)">← Voltar pra prévia</button>
   </section>
 
-  <!-- 4. Resultado -->
+  <!-- 4. Resultado completo -->
   <section class="tela" id="t4">
     <div class="res" id="resBox">
       <div class="tag" id="resTag"></div>
@@ -192,9 +241,36 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
 
 <script>
 /* ===== CONFIGURAÇÃO ===== */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbykpqoy3fki-xWzcgIP4I4PL1p5ZHLILQ3oTpSy7B9eKh3VLNwgpVE4v-SMlA_FhhRQxg/exec";             // cole aqui a URL do Apps Script (termina em /exec)
-const WHATSAPP = "5511930045997";  // seu número com 55 + DDD
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbykpqoy3fki-xWzcgIP4I4PL1p5ZHLILQ3oTpSy7B9eKh3VLNwgpVE4v-SMlA_FhhRQxg/exec";
+const WHATSAPP = "5511930045997";
+const PAGINA = "calc";
 /* ======================== */
+const sess = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+const src = (new URLSearchParams(location.search).get("src") || "direto").slice(0,40);
+const T0 = Date.now();
+let etapaMax = "visita", saiu = false;
+function dispositivo(){
+  const u = navigator.userAgent || "", a = [];
+  if(navigator.webdriver || /HeadlessChrome|bot|crawler|spider|facebookexternalhit|Bytespider|Googlebot|bingbot|python|curl|Lighthouse/i.test(u)) a.push("robô");
+  a.push(/Instagram/i.test(u) ? "app Instagram" : /FBAN|FBAV|FB_IAB/i.test(u) ? "app Facebook" : /WhatsApp/i.test(u) ? "WhatsApp" : "navegador");
+  a.push(/Mobi|Android|iPhone|iPad/i.test(u) ? "celular" : "computador");
+  return a.join(" · ");
+}
+const DISP = dispositivo();
+let REF = ""; try{ REF = document.referrer ? new URL(document.referrer).hostname : ""; }catch(e){}
+function enviar(evento, detalhe, valor, extra){
+  if(evento !== "saiu") etapaMax = evento;
+  if(!ENDPOINT) return;
+  const body = Object.assign({pagina:PAGINA, tipo:evento, sessao:sess, origem:src, detalhe:detalhe||"", valor:(valor===undefined?"":valor), dispositivo:DISP, referencia:REF, segundos:Math.round((Date.now()-T0)/1000)}, extra||{});
+  try{ fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); }catch(e){}
+}
+function sair(){
+  if(saiu || !ENDPOINT) return; saiu = true;
+  const b = JSON.stringify({pagina:PAGINA, tipo:"saiu", sessao:sess, origem:src, detalhe:etapaMax, valor:Math.round((Date.now()-T0)/1000), dispositivo:DISP, referencia:REF});
+  try{ navigator.sendBeacon(ENDPOINT, new Blob([b],{type:"text/plain;charset=utf-8"})); }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") sair(); });
+window.addEventListener("pagehide", sair);
 
 const RAMOS = {
   esmalteria: {g:"neg", nome:"Esmalteria / salão", rotulo:"esmalteria", p:2, h:8, d:24, m:60, at:290, t:60, meta:25000, ap:80, quem:"manicures ou cabeleireiras atendendo ao mesmo tempo"},
@@ -233,36 +309,61 @@ function rotulos(r){
     meta:["Quanto você quer faturar por mês?", "A sua meta, sem vergonha.", "R$"]
   };
 }
-let ramo = null, D = {}, R = {};
-const sess = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
-const src = new URLSearchParams(location.search).get("src") || "direto";
+const MOV = {
+  nao_cabe:[
+    ["Tire minutos de cada atendimento","Agendamento, confirmação e cobrança não precisam acontecer na cadeira. Mensagem pronta no WhatsApp e Pix na saída devolvem minutos em todo atendimento."],
+    ["Suba o valor de cada atendimento","Um combo ou adicional oferecido sempre, do mesmo jeito. Mesmo tempo, mais dinheiro. E se você vive lotado, talvez esteja barato."],
+    ["Encha com quem já é cliente","Lista simples de quem veio e quando deve voltar, lembrete no dia certo e pacote do mês. Cliente que volta não precisa ser conquistado de novo."]],
+  apertado:[
+    ["Feche os buracos da agenda","Confirme todo horário na véspera e tenha uma lista de espera pra encaixe. Falta e atraso comem a sua capacidade sem você ver."],
+    ["Faça o cliente voltar antes","Marque o retorno na saída e mande lembrete no dia certo. Recorrência deixa a agenda previsível."],
+    ["Peça indicação de propósito","Escolha os clientes mais fiéis, agradeça com um mimo ou prioridade e peça a indicação com hora e frase certas. Indicação que não é pedida quase não acontece."]],
+  cabe:[
+    ["Seja encontrado no Google","Quem procura o seu serviço perto de casa decide pelo Perfil no Google: foto, horário, avaliação e botão de WhatsApp."],
+    ["Responda rápido no WhatsApp","Mensagem de boas-vindas, respostas prontas e catálogo. Quem demora a responder perde o cliente pro próximo da lista."],
+    ["Peça indicação de propósito","Agradeça os clientes mais fiéis e peça a indicação com hora e frase certas. É o cliente mais barato que existe."]]
+};
+const MOVX = {
+  nao_cabe:[
+    ["Produza em lote, atenda em bloco","Faça a mesma etapa de várias encomendas de uma vez e agrupe clientes por dia e por bairro. O tempo de preparo e de deslocamento cai muito."],
+    ["Cobre o que vale","Quem faz por fora costuma cobrar barato pra \"não perder o cliente\". Se você vive sem tempo, o seu preço provavelmente está baixo. Pedido mínimo também ajuda."],
+    ["Troque avulso por fixo","Cliente fixo (toda semana, todo mês) deixa a renda previsível e o seu tempo organizado. Ofereça um plano simples pra quem já compra sempre."]],
+  apertado:[
+    ["Pedido com antecedência","Feche a agenda da semana com prazo. Encomenda de última hora é o que mais rouba o seu tempo livre."],
+    ["Cardápio enxuto","Menos opções, feitas melhor e mais rápido. Os campeões de venda pagam a conta."],
+    ["Cliente fixo","Um plano semanal ou mensal pra quem já compra sempre deixa a renda previsível."]],
+  cabe:[
+    ["Apareça pra quem está perto","Status do WhatsApp, grupos do bairro e do condomínio, e um perfil simples no Google ou no Instagram com foto e preço."],
+    ["Catálogo e preço claros","Mande sempre a mesma mensagem com o que você faz, os preços e como pedir. Quem precisa perguntar muito desiste."],
+    ["Peça indicação de propósito","Depois de uma entrega elogiada, peça: \"conhece alguém que ia gostar?\". É o cliente mais barato que existe."]]
+};
+let ramo = null, D = {}, R = {}, editou = false;
 const $ = id => document.getElementById(id);
 const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 const n0 = v => Math.round(v).toLocaleString("pt-BR");
 
-function enviar(tipo, extra){
-  if(!ENDPOINT) return;
-  const body = Object.assign({tipo, sessao:sess, origem:src, ramo: ramo || "", quando:new Date().toISOString()}, extra||{});
-  try{ fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); }catch(e){}
-}
-
 function ir(i){
   document.querySelectorAll(".tela").forEach(t=>t.classList.remove("on"));
   $("t"+i).classList.add("on");
-  $("prog").style.width = [0,25,55,80,100][i]+"%";
+  $("prog").style.width = [5,40,65,85,100][i]+"%";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// passo 1
+// passo 1 (na mesma tela da abertura)
 const ramosBox = $("ramos");
 [["neg","Negócio com ponto ou equipe"],["extra","Renda extra ou trabalho por conta"]].forEach(([g,tit])=>{
   const h=document.createElement("div"); h.className="lb"; h.style.cssText="grid-column:1/-1;margin:14px 0 0"; h.textContent=tit; ramosBox.appendChild(h);
   Object.entries(RAMOS).filter(([k,r])=>r.g===g).forEach(([k,r])=>{
     const b=document.createElement("button"); b.className="ramo"; b.textContent=r.nome;
-    b.onclick=()=>{ ramo=k; document.querySelectorAll(".ramo").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); montarCampos(); enviar("ramo"); setTimeout(()=>ir(2),150); };
+    b.onclick=()=>{ ramo=k; document.querySelectorAll(".ramo").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); montarCampos(); enviar("ramo",k); setTimeout(()=>ir(1),150); };
     ramosBox.appendChild(b);
   });
 });
+// registra se a pessoa chegou a ver a lista de ramos (rolou até ela)
+try{
+  const io = new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ enviar("viu_ramos"); io.disconnect(); } }); },{threshold:0.35});
+  io.observe($("passo1"));
+}catch(e){}
 
 function montarCampos(){
   const r = RAMOS[ramo], L = rotulos(r); $("ramoNome").textContent = r.nome.toLowerCase();
@@ -273,30 +374,23 @@ function montarCampos(){
     return '<div class="campo" data-k="'+k+'"><label for="f_'+k+'">'+lab+'</label>'+(dica?'<small>'+dica+'</small>':'')+'<div class="in">'+pre+'<input id="f_'+k+'" type="number" inputmode="decimal" min="0" value="'+r[k]+'">'+pos+'</div></div>';
   }).join("");
   $("f_ap").value = r.ap;
-  $("t2tit").textContent = r.g==="extra" ? "Os números da sua renda extra" : "Os números do seu negócio";
+  $("t1tit").textContent = r.g==="extra" ? "Os números da sua renda extra" : "Os números do seu negócio";
+  document.querySelectorAll("#campos input").forEach(el=>el.addEventListener("input",()=>{ if(!editou){ editou=true; enviar("editou", el.id.slice(2)); } }));
 }
 
-function validar2(){
+function validarNumeros(){
   let ok=true; D={};
   CAMPOS.concat(["ap"]).forEach(k=>{
     const el=$("f_"+k), v=parseFloat(String(el.value).replace(",","."));
     const bad = !(v>0) || (k==="ap" && (v<30||v>100)) || (k==="h" && v>24);
     el.closest(".campo").classList.toggle("err",bad); if(bad) ok=false; D[k]=v;
   });
-  $("aviso2").style.display = ok?"none":"block";
+  $("aviso1").style.display = ok?"none":"block";
   if(!ok) return;
-  calcular(); enviar("numeros",{ocupacao:Math.round(R.ocup*100)}); ir(3);
-}
-
-function zapLimpo(v){ let d=v.replace(/\D/g,""); if(d.startsWith("55") && d.length>11) d=d.slice(2); return d; }
-function validar3(){
-  const nome=$("f_nome").value.trim(), zap=zapLimpo($("f_zap").value), ok=$("f_ok").checked;
-  const valido = nome.length>=2 && (zap.length===10||zap.length===11) && ok;
-  $("aviso3").style.display = valido?"none":"block";
-  if(!valido) return;
-  D.nome=nome; D.zap=zap;
-  enviar("lead",{nome, whatsapp:"55"+zap, consentimento:"sim", pessoas:D.p, horas:D.h, dias:D.d, minutos:D.m, atendimentos:D.at, ticket:D.t, meta:D.meta, aproveitamento:D.ap, capacidade:Math.round(R.cap), ocupacao:Math.round(R.ocup*100), teto:Math.round(R.teto), resposta:R.status});
-  mostrar(); ir(4);
+  calcular();
+  enviar("numeros", ramo, Math.round(R.ocup*100));
+  previa(); ir(2);
+  enviar("previa", R.status, Math.round(R.ocup*100));
 }
 
 function capacidade(p,h,d,m,ap){ return p*h*d*60/m*(ap/100); }
@@ -307,25 +401,55 @@ function calcular(){
   R.status = R.ocup>0.85 ? "nao_cabe" : (R.ocup>=0.6 ? "apertado" : "cabe");
 }
 
-function mostrar(){
-  const r = RAMOS[ramo], nome = D.nome.split(" ")[0], oc = Math.round(R.ocup*100), ex = r.g==="extra";
-  const box=$("resBox"); box.classList.toggle("cheio", R.status==="nao_cabe");
-  $("resTag").textContent = nome+(ex ? ", o seu tempo está "+oc+"% ocupado" : ", a sua agenda está "+oc+"% cheia");
-  $("resBar").style.width = Math.min(oc,100)+"%";
+function textos(nome){
+  const r = RAMOS[ramo], oc = Math.round(R.ocup*100), ex = r.g==="extra", t = {};
+  t.tag = (nome? nome+", ":"") + (ex ? "o seu tempo está "+oc+"% ocupado" : "a sua agenda está "+oc+"% cheia");
   if(R.status==="nao_cabe"){
-    $("resResp").innerHTML = "Hoje, <em>não cabe</em> mais um cliente.";
-    $("resTxt").innerHTML = ex
+    t.resp = "Hoje, <em>não cabe</em> mais um cliente.";
+    t.txt = ex
       ? "Na renda extra, o teto é o seu tempo livre. Pegar mais "+r.uns+" agora vai sair do seu descanso, da sua família ou da qualidade do que você entrega. O crescimento vem de fazer mais em menos tempo e de cobrar melhor."
       : oc>100
       ? "Você já está atendendo mais do que a estrutura aguenta. Isso costuma aparecer como atraso, fila, retrabalho e cansaço. Cliente novo agora vai piorar a entrega pra quem já é seu cliente."
       : "Você está acima de 85%, o limite saudável. Daqui pra frente, cada cliente novo aperta a agenda e a qualidade começa a cair. O crescimento agora vem de subir o teto, não de trazer gente.";
+    t.prov = "Tem um número aqui que explica por que você trabalha tanto e o dinheiro não acompanha.";
   } else if(R.status==="apertado"){
-    $("resResp").innerHTML = "Ainda cabe, mas <em>está apertado.</em>";
-    $("resTxt").innerHTML = ex ? "Ainda cabe um pouco no seu tempo livre, mas sem folga. Antes de aceitar mais "+r.uns+", vale organizar: pedido com antecedência, cardápio enxuto e cliente fixo." : "Tem espaço, mas pouco. E a média esconde o pico: se o sábado já estoura, o cliente novo vai querer justamente o horário que não tem. Vale arrumar antes de acelerar.";
+    t.resp = "Ainda cabe, mas <em>está apertado.</em>";
+    t.txt = ex ? "Ainda cabe um pouco no seu tempo livre, mas sem folga. Antes de aceitar mais "+r.uns+", vale organizar: pedido com antecedência, cardápio enxuto e cliente fixo." : "Tem espaço, mas pouco. E a média esconde o pico: se o sábado já estoura, o cliente novo vai querer justamente o horário que não tem. Vale arrumar antes de acelerar.";
+    t.prov = "O próximo cliente pode ser o que estoura a sua agenda. Tem uma folga escondida nos seus números.";
   } else {
-    $("resResp").innerHTML = "Cabe, e <em>sobra espaço.</em>";
-    $("resTxt").innerHTML = ex ? "O seu tempo aguenta mais "+r.uns+" do que você faz hoje. O que falta é cliente chegar: aparecer pra quem está perto e ser lembrado por quem já comprou." : "A sua operação aguenta bem mais do que recebe hoje. O problema não está dentro: está no cliente chegar até você. Cada horário vazio é dinheiro que não volta.";
+    t.resp = "Cabe, e <em>sobra espaço.</em>";
+    t.txt = ex ? "O seu tempo aguenta mais "+r.uns+" do que você faz hoje. O que falta é cliente chegar: aparecer pra quem está perto e ser lembrado por quem já comprou." : "A sua operação aguenta bem mais do que recebe hoje. O problema não está dentro: está no cliente chegar até você. Cada horário vazio é dinheiro que não volta.";
+    t.prov = "Sobra espaço. A pergunta é: quanto dinheiro está ficando na mesa todo mês?";
   }
+  return t;
+}
+
+function previa(){
+  const t = textos(""), oc = Math.round(R.ocup*100);
+  $("resBox1").classList.toggle("cheio", R.status==="nao_cabe");
+  $("pTag").textContent = t.tag.charAt(0).toUpperCase()+t.tag.slice(1);
+  $("pResp").innerHTML = t.resp; $("pTxt").innerHTML = t.txt; $("pProvoca").textContent = t.prov;
+  $("pBar").style.width = Math.min(oc,100)+"%";
+}
+
+function querCompleto(){ enviar("quer_completo", R.status); ir(3); }
+
+function zapLimpo(v){ let d=v.replace(/\D/g,""); if(d.startsWith("55") && d.length>11) d=d.slice(2); return d; }
+function validarCadastro(){
+  const nome=$("f_nome").value.trim(), zap=zapLimpo($("f_zap").value), ok=$("f_ok").checked;
+  const valido = nome.length>=2 && (zap.length===10||zap.length===11) && ok;
+  $("aviso3").style.display = valido?"none":"block";
+  if(!valido) return;
+  D.nome=nome; D.zap=zap;
+  enviar("lead", R.status, Math.round(R.ocup*100), {ramo, nome, whatsapp:"55"+zap, consentimento:"sim", pessoas:D.p, horas:D.h, dias:D.d, minutos:D.m, atendimentos:D.at, ticket:D.t, meta:D.meta, aproveitamento:D.ap, capacidade:Math.round(R.cap), ocupacao:Math.round(R.ocup*100), teto:Math.round(R.teto), resposta:R.status});
+  mostrar(); ir(4);
+}
+
+function mostrar(){
+  const r = RAMOS[ramo], nome = D.nome.split(" ")[0], oc = Math.round(R.ocup*100), ex = r.g==="extra", t = textos(nome);
+  $("resBox").classList.toggle("cheio", R.status==="nao_cabe");
+  $("resTag").textContent = t.tag; $("resResp").innerHTML = t.resp; $("resTxt").innerHTML = t.txt;
+  $("resBar").style.width = Math.min(oc,100)+"%";
   $("lCap").textContent = (ex ? r.uns.charAt(0).toUpperCase()+r.uns.slice(1) : "Clientes")+" que cabem por mês"; $("lMin").textContent = "Minutos a menos por "+(ex?r.un:"atendimento"); $("lTic").textContent = "Valor a mais por "+(ex?r.un:"atendimento");
   $("nCap").textContent = n0(R.cap); $("nAt").textContent = n0(D.at);
   $("nTeto").textContent = brl(R.teto); $("nMeta").textContent = brl(D.meta);
@@ -341,42 +465,13 @@ function mostrar(){
     const faltam = precisa - R.cap, horas = faltam*D.m/60/(D.ap/100), porPessoa = D.h*D.d*60/D.m*(D.ap/100), pessoas = faltam/porPessoa;
     const hd = horas/D.d, eq = ex ? (hd<1 ? "mais "+Math.round(hd*60)+" minutos livres por dia" : "mais "+(Math.round(hd*10)/10).toLocaleString("pt-BR")+" horas livres por dia")+", todos os dias" : pessoas < 0.6 ? "meia pessoa a mais na equipe" : (pessoas < 1 ? "quase uma pessoa inteira a mais na equipe" : "mais "+(Math.round(pessoas*10)/10).toLocaleString("pt-BR")+" pessoas na equipe");
     $("metaTit").textContent = "A sua meta não cabe. Mesmo querendo muito.";
-    $("metaTxt").textContent = "Pra faturar "+brl(D.meta)+" seriam cerca de "+n0(precisa)+" "+(ex?r.uns:"atendimentos")+" por mês, e cabem "+n0(R.cap)+". Faltam cerca de "+n0(faltam)+" "+(ex?r.uns:"atendimentos")+", ou umas "+n0(horas)+" horas de agenda por mês. É como ter "+eq+". "+(ex?"Antes de abrir mão do seu descanso, veja os botões abaixo.":"Antes de contratar, veja os botões abaixo.")+"";
+    $("metaTxt").textContent = "Pra faturar "+brl(D.meta)+" seriam cerca de "+n0(precisa)+" "+(ex?r.uns:"atendimentos")+" por mês, e cabem "+n0(R.cap)+". Faltam cerca de "+n0(faltam)+" "+(ex?r.uns:"atendimentos")+", ou umas "+n0(horas)+" horas de agenda por mês. É como ter "+eq+". "+(ex?"Antes de abrir mão do seu descanso, veja os botões abaixo.":"Antes de contratar, veja os botões abaixo.");
   }
 
   $("sMin").max = Math.max(5, Math.round(D.m*0.3)); $("sMin").value=0;
   $("sTic").max = Math.max(10, Math.round(D.t*0.5)); $("sTic").value=0;
   $("sAp").min = Math.min(D.ap,50); $("sAp").value = D.ap;
   simular();
-
-  const MOV = {
-    nao_cabe:[
-      ["Tire minutos de cada atendimento","Agendamento, confirmação e cobrança não precisam acontecer na cadeira. Mensagem pronta no WhatsApp e Pix na saída devolvem minutos em todo atendimento."],
-      ["Suba o valor de cada atendimento","Um combo ou adicional oferecido sempre, do mesmo jeito. Mesmo tempo, mais dinheiro. E se você vive lotado, talvez esteja barato."],
-      ["Encha com quem já é cliente","Lista simples de quem veio e quando deve voltar, lembrete no dia certo e pacote do mês. Cliente que volta não precisa ser conquistado de novo."]],
-    apertado:[
-      ["Feche os buracos da agenda","Confirme todo horário na véspera e tenha uma lista de espera pra encaixe. Falta e atraso comem a sua capacidade sem você ver."],
-      ["Faça o cliente voltar antes","Marque o retorno na saída e mande lembrete no dia certo. Recorrência deixa a agenda previsível."],
-      ["Peça indicação de propósito","Escolha os clientes mais fiéis, agradeça com um mimo ou prioridade e peça a indicação com hora e frase certas. Indicação que não é pedida quase não acontece."]],
-    cabe:[
-      ["Seja encontrado no Google","Quem procura o seu serviço perto de casa decide pelo Perfil no Google: foto, horário, avaliação e botão de WhatsApp."],
-      ["Responda rápido no WhatsApp","Mensagem de boas-vindas, respostas prontas e catálogo. Quem demora a responder perde o cliente pro próximo da lista."],
-      ["Peça indicação de propósito","Agradeça os clientes mais fiéis e peça a indicação com hora e frase certas. É o cliente mais barato que existe."]]
-  };
-  const MOVX = {
-    nao_cabe:[
-      ["Produza em lote, atenda em bloco","Faça a mesma etapa de várias encomendas de uma vez e agrupe clientes por dia e por bairro. O tempo de preparo e de deslocamento cai muito."],
-      ["Cobre o que vale","Quem faz por fora costuma cobrar barato pra \"não perder o cliente\". Se você vive sem tempo, o seu preço provavelmente está baixo. Pedido mínimo também ajuda."],
-      ["Troque avulso por fixo","Cliente fixo (toda semana, todo mês) deixa a renda previsível e o seu tempo organizado. Ofereça um plano simples pra quem já compra sempre."]],
-    apertado:[
-      ["Pedido com antecedência","Feche a agenda da semana com prazo. Encomenda de última hora é o que mais rouba o seu tempo livre."],
-      ["Cardápio enxuto","Menos opções, feitas melhor e mais rápido. Os campeões de venda pagam a conta."],
-      ["Cliente fixo","Um plano semanal ou mensal pra quem já compra sempre deixa a renda previsível."]],
-    cabe:[
-      ["Apareça pra quem está perto","Status do WhatsApp, grupos do bairro e do condomínio, e um perfil simples no Google ou no Instagram com foto e preço."],
-      ["Catálogo e preço claros","Mande sempre a mesma mensagem com o que você faz, os preços e como pedir. Quem precisa perguntar muito desiste."],
-      ["Peça indicação de propósito","Depois de uma entrega elogiada, peça: \"conhece alguém que ia gostar?\". É o cliente mais barato que existe."]]
-  };
   $("mov").innerHTML = (ex?MOVX:MOV)[R.status].map(m=>"<li><span><b>"+m[0]+"</b>"+m[1]+"</span></li>").join("");
 
   const msg = "Oi, Gustavo! Fiz a calculadora Cabe mais um cliente. Sou "+D.nome+", "+(ex?"faço "+r.rotulo:"de "+r.rotulo)+(ex?" como renda extra. O meu tempo está "+oc+"% ocupado":". Minha agenda está "+oc+"% cheia")+" e o meu teto deu "+brl(R.teto)+" por mês. Quero ajuda pra escolher o primeiro movimento.";
@@ -384,7 +479,7 @@ function mostrar(){
   const ind = src.trim().toLowerCase();
   const indicacao = (ind && !PROPRIAS.includes(ind)) ? " (Cheguei pela indicação de "+ind.charAt(0).toUpperCase()+ind.slice(1)+".)" : "";
   const z=$("zapBtn"); z.href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg+indicacao);
-  z.onclick = ()=>enviar("whatsapp_click",{nome:D.nome, whatsapp:"55"+D.zap});
+  z.onclick = ()=>enviar("whatsapp_click", R.status, "", {nome:D.nome, whatsapp:"55"+D.zap});
 }
 
 function simular(){
@@ -400,7 +495,8 @@ function simular(){
 ["sMin","sTic","sAp"].forEach(id=>$(id).addEventListener("input",simular));
 let mexeu=false; ["sMin","sTic","sAp"].forEach(id=>$(id).addEventListener("change",()=>{ if(!mexeu){mexeu=true; enviar("simulador");} }));
 
-function refazer(){ ir(1); }
+function refazer(){ enviar("refazer"); editou=false; ir(0); }
+$("prog").style.width="5%";
 enviar("visita");
 </script>
 </body>
