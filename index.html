@@ -102,6 +102,14 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
 .oculto li{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 0}
 .oculto li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--sinal);border:4px solid var(--oliva)}
 
+
+body.ads .hero h1{font-size:31px}
+body.ads .hero .sub{font-size:15px;margin-top:8px}
+body.ads .passo{margin-top:16px;padding-top:14px}
+body.ads #passoMini{display:none}
+body.ads .ramos{margin-top:8px}
+body.ads .ramos .lb{margin-top:8px !important}
+body.ads .ramo{padding:12px 10px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -114,16 +122,16 @@ footer{font-size:11.5px;line-height:1.5;color:var(--cinza);margin-top:26px;text-
 
   <!-- 0. Abertura + passo 1 na mesma tela -->
   <section class="tela on" id="t0">
-    <div class="hero">
-      <div class="lb">Calculadora grátis · 2 minutos</div>
-      <h1>Cliente novo pode <mark>piorar</mark> o seu negócio.</h1>
-      <p class="sub">Se a agenda já está no limite, mais gente vira atraso, fila e cliente que não volta. Faça a conta e veja se cabe mais um.</p>
-      <p class="gancho">Muito dono acha que cabe <b>sem nunca ter feito a conta.</b> Leva 2 minutos pra saber de que lado você está.</p>
+    <div class="hero" id="hero">
+      <div class="lb" id="heroLb">Calculadora grátis · 2 minutos</div>
+      <h1 id="heroH1">Cliente novo pode <mark>piorar</mark> o seu negócio.</h1>
+      <p class="sub" id="heroSub">Se a agenda já está no limite, mais gente vira atraso, fila e cliente que não volta. Faça a conta e veja se cabe mais um.</p>
+      <p class="gancho" id="heroGancho">Muito dono acha que cabe <b>sem nunca ter feito a conta.</b> Leva 2 minutos pra saber de que lado você está.</p>
     </div>
     <div class="passo" id="passo1">
       <div class="lb">Comece aqui · Passo 1 de 2</div>
-      <h2>Qual é o seu ramo?</h2>
-      <p class="mini" style="margin-top:4px">Negócio ou renda extra, os dois cabem. Os números já vêm com um exemplo do seu ramo.</p>
+      <h2 id="passoH2">Qual é o seu ramo?</h2>
+      <p class="mini" id="passoMini" style="margin-top:4px">Negócio ou renda extra, os dois cabem. Os números já vêm com um exemplo do seu ramo.</p>
       <div class="ramos" id="ramos"></div>
     </div>
   </section>
@@ -496,8 +504,17 @@ function simular(){
 let mexeu=false; ["sMin","sTic","sAp"].forEach(id=>$(id).addEventListener("change",()=>{ if(!mexeu){mexeu=true; enviar("simulador");} }));
 
 function refazer(){ enviar("refazer"); editou=false; ir(0); }
+// Quem vem do anúncio vê o mesmo título do anúncio (calculadora), com os ramos já na primeira tela
+const VERSAO = src === "ads" ? "anuncio" : "padrao";
+if(VERSAO === "anuncio"){
+  document.body.classList.add("ads");
+  $("heroH1").innerHTML = "Cabe mais um cliente <mark>no seu negócio?</mark>";
+  $("heroSub").innerHTML = "Toque no seu ramo e veja em 1 minuto se a sua agenda aguenta mais gente. Já vem com números de exemplo.";
+  $("heroGancho").style.display = "none";
+  $("passoH2").textContent = "Escolha o seu ramo:";
+}
 $("prog").style.width="5%";
-enviar("visita");
+enviar("visita", VERSAO);
 </script>
 </body>
 </html>
